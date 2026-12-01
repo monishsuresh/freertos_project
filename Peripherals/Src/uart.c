@@ -54,7 +54,7 @@ void uart_write(const char *buf, size_t len)
 {
 	for (size_t i = 0; i < len; i++)
 	{
-		while ((USART2->SR & USART_SR_TXE));
+		while (!(USART2->SR & USART_SR_TXE));
 		USART2->DR = (uint8_t)buf[i];
 	}
 }
