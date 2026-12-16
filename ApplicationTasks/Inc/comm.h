@@ -12,5 +12,6 @@
 
 void comm_start(UBaseType_t priority);
 void comm_print(const char *str);
+void float_to_string(float value, char *buffer);
 
 #endif /* INC_COMM_H_ */

@@ -6,6 +6,7 @@
  */
 
 #include "comm.h"
+#include <stdio.h>	// for sprintf
 #include <string.h>	// for strlen
 #include "task.h"
 #include "uart.h"
@@ -62,4 +63,16 @@ void comm_print(const char *str)
 	memcpy(msg.text, str, msg.len);
 
 	xQueueSend(q_tx, &msg, 0);
+}
+
+void float_to_string(float value, char *buffer)
+{
+    int scaled = (int)(value * 100.0f);
+    int whole = scaled / 100;
+    int decimal = scaled % 100;
+
+    if (decimal < 0)
+        decimal = -decimal;
+
+    sprintf(buffer, "%d.%02d", whole, decimal);
 }
