@@ -5,6 +5,7 @@
 #include "led_blink_task.h"
 #include "comm.h"
 #include "temp_task.h"
+#include "button_task.h"
 
 int main(void)
 {
@@ -17,6 +18,7 @@ int main(void)
     comm_start(tskIDLE_PRIORITY + 2);
     temp_task_start(tskIDLE_PRIORITY + 2);
     blink_start(tskIDLE_PRIORITY + 1);
+    button_task_start(tskIDLE_PRIORITY + 1);
 
     comm_print("\r\n Program start \n\r");
 
