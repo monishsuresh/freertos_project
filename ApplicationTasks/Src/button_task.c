@@ -12,6 +12,7 @@
 #include "semphr.h"
 #include "user_button.h"
 #include "comm.h"
+#include "settings.h"
 
 #define BUTTON_STACK_SIZE	configMINIMAL_STACK_SIZE
 
@@ -34,15 +35,17 @@ static void ButtonTask(void *param)
 	(void) param;
 
 	uint32_t count = 0;
+	uint32_t blink_period = 0;
 	char line[40];
 
 	while (1)
 	{
 		xSemaphoreTake(button_sem, portMAX_DELAY);
+		blink_period = change_speed();
 
 		count++;
-		snprintf(line, sizeof line, "\r\nButton pressed (count: %lu)\r\n",
-				 (unsigned long)count);
+		snprintf(line, sizeof line, "\r\nLED blink period (ms): %lu\r\n",
+				blink_period);
 		comm_print(line);
 	}
 }

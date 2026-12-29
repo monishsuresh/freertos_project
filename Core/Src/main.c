@@ -2,6 +2,7 @@
 #include "FreeRTOS.h"
 #include "task.h"
 #include "led.h"
+#include "settings.h"
 #include "led_blink_task.h"
 #include "comm.h"
 #include "temp_task.h"
@@ -15,6 +16,7 @@ int main(void)
     NVIC_SetPriorityGrouping(0);	// set all interrupts to preemptive
 
     led_init();
+    settings_init();
     comm_start(tskIDLE_PRIORITY + 2);
     temp_task_start(tskIDLE_PRIORITY + 2);
     blink_start(tskIDLE_PRIORITY + 1);
