@@ -7,6 +7,9 @@
 #include "comm.h"
 #include "temp_task.h"
 #include "button_task.h"
+#include "cli_task.h"
+
+volatile uint8_t rx_flag;
 
 int main(void)
 {
@@ -21,8 +24,10 @@ int main(void)
     temp_task_start(tskIDLE_PRIORITY + 2);
     blink_start(tskIDLE_PRIORITY + 1);
     button_task_start(tskIDLE_PRIORITY + 1);
+    cli_task_start(tskIDLE_PRIORITY + 2);
 
     comm_print("\r\n Program start \n\r");
+
 
     vTaskStartScheduler();	// start freertos kernel
 

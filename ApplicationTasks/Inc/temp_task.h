@@ -11,5 +11,6 @@
 #include "FreeRTOS.h"
 
 void temp_task_start(UBaseType_t priority);
+void print_temp(void);
 
 #endif /* INC_TEMP_TASK_H_ */
