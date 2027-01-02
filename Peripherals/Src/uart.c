@@ -16,6 +16,8 @@
 #define UART_PIN_RX		3U
 #define UART_PIN_TX		2U
 
+#define UART_IRQ_PRIO	6U
+
 void uart_init(uint32_t baud)
 {
 	RCC->AHB1ENR |= RCC_AHB1ENR_GPIOAEN; // enable gpio A port clock
@@ -39,6 +41,7 @@ void uart_init(uint32_t baud)
 	// configure usart
 	USART2->CR1 = 0;
 
+	// setting baud rate
 	uint32_t usartdiv;
 	uint32_t mantissa;
 	uint32_t fraction;
@@ -47,7 +50,7 @@ void uart_init(uint32_t baud)
 	fraction = usartdiv % 16;
 	USART2->BRR = (mantissa << 4) | fraction;
 
-	USART2->CR1 = USART_CR1_TE | USART_CR1_UE;
+	USART2->CR1 = USART_CR1_TE | USART_CR1_UE | USART_CR1_RE;
 }
 
 void uart_write(const char *buf, size_t len)
@@ -57,4 +60,12 @@ void uart_write(const char *buf, size_t len)
 		while (!(USART2->SR & USART_SR_TXE));
 		USART2->DR = (uint8_t)buf[i];
 	}
+}
+
+void uart_rx_interrupt_enable(void)
+{
+	USART2->CR1 |= USART_CR1_RXNEIE;
+
+	NVIC_SetPriority(USART2_IRQn, UART_IRQ_PRIO);
+	NVIC_EnableIRQ(USART2_IRQn);
 }

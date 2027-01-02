@@ -12,5 +12,6 @@
 
 void uart_init(uint32_t baud);
 void uart_write(const char *buf, size_t len);
+void uart_rx_interrupt_enable(void);
 
 #endif /* INC_UART_H_ */
